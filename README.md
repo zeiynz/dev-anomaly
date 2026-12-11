@@ -104,9 +104,9 @@ Understand → Analyze → Design → Plan → Execute → Verify → Deliver �
 
 | Script | Purpose | Usage |
 |:---|:---|:---|
-| `scan_project.sh` | Read only project recon: stack, layout, scripts, tests, CI, git state, debt signals | `bash scripts/scan_project.sh [dir]` |
+| `scan_project.sh` | Project recon without running project code: stack, layout, scripts, tests, CI, git branch, debt signals | `bash scripts/scan_project.sh [dir]` |
 | `impact.sh` | Find every reference to a symbol or file, grouped by directory, tests, and config | `bash scripts/impact.sh <symbol> [dir]` |
-| `verify.sh` | Auto detect and run lint, typecheck, tests, build, then print a PASS/FAIL table | `bash scripts/verify.sh [dir] [--skip-build]` |
+| `verify.sh` | Lists detected checks. Executes them only with `--run` | `bash scripts/verify.sh [dir] [--run] [--skip-build]` |
 
 </div>
 
@@ -123,6 +123,7 @@ Install `dev-anomaly` directly using `npx` or `pnpm dlx`.
 - Codex
 - Claude Code
 - Cursor
+- GitHub Copilot
 
 **Quick install**
 

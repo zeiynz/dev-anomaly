@@ -16,7 +16,7 @@
 6. Follow one real request end to end through the code before designing.
 
 ## Impact analysis
-* Find all usages: callers, importers, subclasses, config keys, docs, tests, scripts (`scripts/impact.sh`).
+* Find all usages: callers, importers, subclasses, config keys, docs, tests, scripts (`<SKILL_DIR>/scripts/impact.sh`).
 * Check contracts: API shape, DB schema, events, file formats, env names, CLI flags.
 * Check consumers outside the repo: clients, other services, data pipelines.
 * Check data: migrations, backfills, nullability, existing rows, rollback.

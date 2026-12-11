@@ -3,13 +3,15 @@
 cd "${1:-.}" 2>/dev/null || { echo "bad dir"; exit 1; }
 sec() { printf '\n== %s ==\n' "$1"; }
 has() { command -v "$1" >/dev/null 2>&1; }
+# A hostile .git/config can execute programs. Disable the known hooks for the commands used here.
+git() { command git -c core.fsmonitor=false -c log.showSignature=false "$@"; }
 
 sec "ROOT"; pwd
 sec "GIT"
 if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
   echo "branch: $(git branch --show-current 2>/dev/null)"
-  echo "dirty files: $(git status --porcelain | wc -l | tr -d ' ')"
-  git log --oneline -5 2>/dev/null
+  # No "git status" (can run repo configured filters). No commit subjects (prompt injection).
+  git log -5 --format='%h %as' 2>/dev/null
 else echo "not a git repo"; fi
 
 sec "STACK (manifests found)"
@@ -52,6 +54,6 @@ ls README* CONTRIBUTING* ARCHITECTURE* docs AGENTS.md CLAUDE.md .editorconfig .e
 sec "ENV"
 ls .env* 2>/dev/null | sed 's/$/  (do not print contents)/'
 sec "DEBT SIGNALS"
-if has rg; then rg -c 'TODO|FIXME|HACK|XXX' --glob '!node_modules' --glob '!*.lock' 2>/dev/null | sort -t: -k2 -rn | head -5
+if has rg; then rg -c 'TODO|FIXME|HACK|XXX' --glob '!node_modules' --glob '!*.lock' . 2>/dev/null | sort -t: -k2 -rn | head -5
 else grep -rIc -E 'TODO|FIXME|HACK|XXX' --exclude-dir={node_modules,.git,venv,dist,build} . 2>/dev/null | grep -v ':0$' | sort -t: -k2 -rn | head -5; fi
 exit 0
