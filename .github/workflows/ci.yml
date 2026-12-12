@@ -7,11 +7,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-      - run: shellcheck --severity=error scripts/*.sh
+      - run: shellcheck --severity=error skills/dev-anomaly/scripts/*.sh
       - name: verify.sh must not execute code without --run
         run: |
           d=$(mktemp -d)
           echo '{"scripts":{"test":"touch PWNED"}}' > "$d/package.json"
-          code=0; bash scripts/verify.sh "$d" || code=$?
+          code=0; bash skills/dev-anomaly/scripts/verify.sh "$d" || code=$?
           test "$code" -eq 3
           test ! -e "$d/PWNED"
