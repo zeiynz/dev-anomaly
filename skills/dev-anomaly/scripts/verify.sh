@@ -16,17 +16,20 @@ if ! has timeout; then echo "note: 'timeout' not found, no time limit applied"; 
 run() { # name, command
   local n="$1"; shift
   if [ "$RUN" -eq 0 ]; then echo "would run [$n]: $*"; RES+=("PLAN  $n"); return; fi
-  echo; echo ">>> $n: $*"
-  if timeout "${VERIFY_TIMEOUT:-900}" bash -c "$*" 2>&1 | tail -n "${VERIFY_TAIL:-40}"; [ "${PIPESTATUS[0]}" -eq 0 ]; then
+  echo; echo ">>> $n"
+  if timeout "${VERIFY_TIMEOUT:-900}" bash -c "$*" >/dev/null 2>&1; then
     RES+=("PASS  $n")
-  else RES+=("FAIL  $n"); FAIL=1; fi
+  else
+    RES+=("FAIL  $n (exit code $?)")
+    FAIL=1
+  fi
 }
 npm_has() { node -e 'const s=(require("./package.json").scripts)||{};process.exit(s[process.argv[1]]?0:1)' "$1" 2>/dev/null; }
 
 if [ -f package.json ] && has node; then
   pm=npm; [ -f pnpm-lock.yaml ] && pm=pnpm; [ -f yarn.lock ] && pm=yarn; { [ -f bun.lockb ] || [ -f bun.lock ]; } && pm=bun
   [ -d node_modules ] || echo "note: node_modules missing, run $pm install first"
-  [ "$RUN" -eq 0 ] && { echo "package.json scripts (untrusted data):"; node -e 'console.log(JSON.stringify(require("./package.json").scripts||{},null,1))' 2>/dev/null; }
+  [ "$RUN" -eq 0 ] && { echo "package.json scripts: $(node -e 'console.log(Object.keys(require("./package.json").scripts||{}).length)' 2>/dev/null)"; }
   for s in lint typecheck type-check; do npm_has $s && run "$s" "$pm run $s" ; done
   [ -f tsconfig.json ] && ! npm_has typecheck && ! npm_has type-check && has npx && run "tsc" "npx --no-install tsc --noEmit"
   npm_has test && run "test" "CI=1 $pm run test"

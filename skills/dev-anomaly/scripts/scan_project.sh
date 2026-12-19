@@ -6,11 +6,10 @@ has() { command -v "$1" >/dev/null 2>&1; }
 # A hostile .git/config can execute programs. Disable the known hooks for the commands used here.
 git() { command git -c core.fsmonitor=false -c log.showSignature=false "$@"; }
 
-sec "ROOT"; pwd
+sec "ROOT"
 sec "GIT"
 if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-  echo "branch: $(git branch --show-current 2>/dev/null)"
-  # No "git status" (can run repo configured filters). No commit subjects (prompt injection).
+  # Avoid repo-controlled filters and commit messages.
   git log -5 --format='%h %as' 2>/dev/null
 else echo "not a git repo"; fi
 
@@ -26,9 +25,8 @@ done
 
 if [ -f package.json ] && has node; then
   sec "NPM SCRIPTS"
-  node -e 'try{const p=require("./package.json");console.log("name:",p.name||"-","| type:",p.type||"cjs");console.log(JSON.stringify(p.scripts||{},null,1));console.log("deps:",Object.keys(p.dependencies||{}).slice(0,25).join(", "))}catch(e){console.log("unreadable package.json")}'
+  node -e 'try{const p=require("./package.json");console.log("scripts:",Object.keys(p.scripts||{}).length,"dependencies:",Object.keys(p.dependencies||{}).length)}catch(e){console.log("package.json: unreadable")}'
 fi
-[ -f Makefile ] && { sec "MAKE TARGETS"; grep -E '^[a-zA-Z0-9_.-]+:' Makefile | cut -d: -f1 | head -20 | tr '\n' ' '; echo; }
 
 sec "LAYOUT (depth 2)"
 if has git && git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
