@@ -85,14 +85,14 @@ Understand → Analyze → Design → Plan → Execute → Verify → Deliver �
 
 | Area | Reference |
 |:---|:---|
-| Understanding and analysis | `references/analysis.md` |
-| Problem solving, architecture, planning | `references/design.md` |
-| Code quality | `references/code-quality.md` |
-| Debugging and testing | `references/debugging-testing.md` |
-| Security and performance | `references/security-performance.md` |
-| Code review and quality control | `references/review.md` |
-| Production ownership | `references/production.md` |
-| Technical leadership | `references/leadership.md` |
+| Understanding and analysis | `skills/dev-anomaly/references/analysis.md` |
+| Problem solving, architecture, planning | `skills/dev-anomaly/references/design.md` |
+| Code quality | `skills/dev-anomaly/references/code-quality.md` |
+| Debugging and testing | `skills/dev-anomaly/references/debugging-testing.md` |
+| Security and performance | `skills/dev-anomaly/references/security-performance.md` |
+| Code review and quality control | `skills/dev-anomaly/references/review.md` |
+| Production ownership | `skills/dev-anomaly/references/production.md` |
+| Technical leadership | `skills/dev-anomaly/references/leadership.md` |
 
 </div>
 
@@ -104,9 +104,9 @@ Understand → Analyze → Design → Plan → Execute → Verify → Deliver �
 
 | Script | Purpose | Usage |
 |:---|:---|:---|
-| `scan_project.sh` | Project recon without running project code: stack, layout, scripts, tests, CI, git branch, debt signals | `bash scripts/scan_project.sh [dir]` |
-| `impact.sh` | Find every reference to a symbol or file, grouped by directory, tests, and config | `bash scripts/impact.sh <symbol> [dir]` |
-| `verify.sh` | Lists detected checks. Executes them only with `--run` | `bash scripts/verify.sh [dir] [--run] [--skip-build]` |
+| `scan_project.sh` | Project recon without running project code: stack, layout, script counts, tests, CI, commit hashes/dates, debt signals | `bash skills/dev-anomaly/scripts/scan_project.sh [dir]` |
+| `impact.sh` | List files referencing a symbol or file without displaying matching content | `bash skills/dev-anomaly/scripts/impact.sh <symbol> [dir]` |
+| `verify.sh` | Lists detected checks. Executes them only with `--run` | `bash skills/dev-anomaly/scripts/verify.sh [dir] [--run] [--skip-build]` |
 
 </div>
 
