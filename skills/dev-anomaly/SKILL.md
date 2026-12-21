@@ -34,7 +34,7 @@ Scale depth to risk. A typo fix needs one pass. A schema change needs all eight.
 
 ### 1. Understand
 * Restate the goal and success criteria in one line. Identify the real need behind the request.
-* Run `bash "<SKILL_DIR>/scripts/scan_project.sh" <project_dir>` (stack, layout, scripts, tests, CI, git branch). Skip only if already known this session.
+* Run `bash "<SKILL_DIR>/scripts/scan_project.sh" <project_dir>` (stack, layout, scripts, tests, CI, recent commit hashes and dates). Skip only if already known this session.
 * Read the files you will touch, their callers, their tests, and the project conventions (README, CONTRIBUTING, lint config, existing patterns).
 * Never assume. If a fact is checkable (file, config, schema, version, behavior), check it. State unverifiable assumptions explicitly.
 * Ask the user only when a missing fact blocks correct work AND cannot be found in the repo. One sharp question, with your recommended default.

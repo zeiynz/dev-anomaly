@@ -165,6 +165,10 @@ Every task ends with a short report: what changed and why, how it was verified, 
 
 <br>
 
+## License
+
+[MIT](./LICENSE)
+
 <div align="center">
 
 **Understand first. Keep it simple. Verify everything.**
