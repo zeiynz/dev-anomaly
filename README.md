@@ -106,7 +106,7 @@ Understand → Analyze → Design → Plan → Execute → Verify → Deliver �
 |:---|:---|:---|
 | `scan_project.sh` | Project recon without running project code: stack, layout, script counts, tests, CI, commit hashes/dates, debt signals | `bash skills/dev-anomaly/scripts/scan_project.sh [dir]` |
 | `impact.sh` | List files referencing a symbol or file without displaying matching content | `bash skills/dev-anomaly/scripts/impact.sh <symbol> [dir]` |
-| `verify.sh` | Lists detected checks. Executes them only with `--run` | `bash skills/dev-anomaly/scripts/verify.sh [dir] [--run] [--skip-build]` |
+| `verify.sh` | Lists detected checks. With `--run`, executes them and saves per-check logs to a temp dir | `bash skills/dev-anomaly/scripts/verify.sh [dir] [--run] [--skip-build]` |
 
 </div>
 
